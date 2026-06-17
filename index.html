@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>קורס מיקרובליידינג | טליה קוסמטיקס</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&family=Noto+Serif+Hebrew:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream:#f7f2ec;--cream2:#f0e9e0;--nude:#e5d9cc;--rose:#b87b65;--rose-dark:#8f5f4e;--rose-pale:#f2e3da;--taupe:#9a8578;--brown:#3a2820;--dark:#271c17;--gray:#7a6a60;--light:#fdfaf6;--border:#ddd0c4;--white:#fff;
+      --font-body:'Rubik',sans-serif;--font-serif:'Noto Serif Hebrew',serif;
+    }
+    html{scroll-behavior:smooth;}
+    body{font-family:var(--font-body);background:var(--cream);color:var(--dark);line-height:1.65;overflow-x:hidden;}
+    .timer-ribbon{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--brown);color:white;display:flex;align-items:center;justify-content:center;gap:14px;padding:9px 20px;font-size:0.82rem;font-weight:500;}
+    .timer-ribbon .ribbon-text{opacity:0.85;}
+    .ribbon-timer{display:flex;align-items:center;gap:4px;font-weight:700;font-size:0.9rem;}
+    .ribbon-t{background:var(--rose);border-radius:4px;padding:2px 7px;letter-spacing:1px;}
+    .ribbon-sep{opacity:0.5;}
+    .ribbon-spots{background:var(--rose);border-radius:30px;padding:3px 12px;font-size:0.75rem;font-weight:700;animation:spot-pulse 2s infinite;}
+    @keyframes spot-pulse{0%,100%{opacity:1;}50%{opacity:0.7;}}
+    .ribbon-cta{background:white;color:var(--brown);padding:4px 14px;border-radius:4px;font-weight:700;font-size:0.75rem;text-decoration:none;white-space:nowrap;transition:background 0.2s;}
+    .ribbon-cta:hover{background:var(--rose-pale);}
+    .site-header{background:var(--light);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:38px;z-index:998;}
+    .site-logo{font-family:var(--font-serif);font-size:1.25rem;font-weight:600;color:var(--brown);}
+    .site-logo em{font-style:normal;color:var(--rose);}
+    .header-cta{background:var(--rose);color:white;border:none;padding:10px 22px;border-radius:4px;font-size:0.82rem;font-weight:700;font-family:var(--font-body);cursor:pointer;text-decoration:none;transition:background 0.2s;letter-spacing:0.2px;}
+    .header-cta:hover{background:var(--rose-dark);}
+    .hero{background:var(--light);border-bottom:1px solid var(--border);padding:64px 20px 56px;text-align:center;}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:0.72rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--rose);margin-bottom:22px;}
+    .hero-eyebrow::before,.hero-eyebrow::after{content:'✦';}
+    .hero h1{font-family:var(--font-serif);font-size:clamp(1.75rem,5vw,2.9rem);font-weight:700;color:var(--brown);line-height:1.38;max-width:700px;margin:0 auto 16px;}
+    .hero h1 em{font-style:normal;color:var(--rose);}
+    .hero-sub{font-size:1rem;color:var(--gray);max-width:500px;margin:0 auto 32px;line-height:1.7;font-weight:400;}
+    .hero-proof{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:32px;}
+    .hp-item{display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--taupe);font-weight:500;}
+    .hp-item strong{color:var(--brown);font-weight:700;}
+    .hp-dot{width:4px;height:4px;background:var(--border);border-radius:50%;}
+    .countdown-wrap{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:32px;}
+    .cd-block{text-align:center;background:var(--cream2);border:1px solid var(--border);border-radius:6px;width:66px;padding:10px 6px;}
+    .cd-num{display:block;font-size:1.8rem;font-weight:800;color:var(--brown);line-height:1;font-variant-numeric:tabular-nums;}
+    .cd-lbl{display:block;font-size:0.6rem;color:var(--taupe);text-transform:uppercase;letter-spacing:1px;margin-top:4px;}
+    .cd-sep{font-size:1.4rem;color:var(--border);font-weight:300;padding-bottom:10px;}
+    .hero-cta-group{display:flex;flex-direction:column;align-items:center;gap:10px;}
+    .btn-rose{background:var(--rose);color:white;padding:16px 44px;border-radius:4px;font-size:1rem;font-weight:700;text-decoration:none;display:inline-block;transition:background 0.2s,transform 0.15s;letter-spacing:0.2px;}
+    .btn-rose:hover{background:var(--rose-dark);transform:translateY(-1px);}
+    .btn-ghost{font-size:0.82rem;color:var(--taupe);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:2px;transition:color 0.2s;}
+    .btn-ghost:hover{color:var(--rose);}
+    .ba-strip{background:var(--cream);padding:40px 20px;}
+    .ba-strip-inner{max-width:900px;margin:0 auto;}
+    .ba-strip-label{text-align:center;font-size:0.72rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--taupe);margin-bottom:20px;}
+    .ba-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+    @media(max-width:600px){.ba-row{grid-template-columns:repeat(2,1fr);}}
+    .ba-card{border-radius:6px;overflow:hidden;background:var(--nude);position:relative;}
+    .ba-card .ba-ph{aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#ede5dc,#d6c9bc);color:var(--taupe);gap:6px;font-size:0.68rem;}
+    .ba-card .ba-ph .ph-icon{font-size:2.2rem;}
+    .ba-tag{position:absolute;bottom:8px;right:8px;background:rgba(255,255,255,0.85);backdrop-filter:blur(4px);font-size:0.65rem;font-weight:700;color:var(--brown);padding:3px 9px;border-radius:30px;letter-spacing:0.3px;}
+    .ba-tag.after{background:var(--rose);color:white;}
+    .stats-bar{background:var(--brown);color:white;padding:28px 20px;}
+    .stats-bar-inner{max-width:800px;margin:0 auto;display:flex;justify-content:center;flex-wrap:wrap;gap:0;}
+    .s-item{text-align:center;padding:10px 32px;position:relative;}
+    .s-item+.s-item::before{content:'';position:absolute;right:0;top:20%;height:60%;width:1px;background:rgba(255,255,255,0.15);}
+    .s-num{display:block;font-family:var(--font-serif);font-size:2rem;font-weight:700;color:#f2e3da;line-height:1;}
+    .s-lbl{display:block;font-size:0.75rem;color:rgba(255,255,255,0.55);margin-top:5px;}
+    .section{padding:64px 20px;}
+    .s-inner{max-width:880px;margin:0 auto;}
+    .s-tag{font-size:0.7rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--rose);margin-bottom:12px;}
+    .s-heading{font-family:var(--font-serif);font-size:clamp(1.4rem,3.5vw,2.1rem);font-weight:700;color:var(--brown);line-height:1.38;margin-bottom:14px;}
+    .s-body{font-size:0.93rem;color:var(--gray);line-height:1.8;max-width:600px;}
+    .instructor-sec{background:var(--light);}
+    .instructor-grid{display:grid;grid-template-columns:200px 1fr;gap:44px;align-items:start;margin-top:36px;}
+    @media(max-width:660px){.instructor-grid{grid-template-columns:1fr;}.instructor-photo-col{display:flex;flex-direction:column;align-items:center;}}
+    .instr-photo{width:160px;height:160px;border-radius:50%;background:var(--nude);border:3px solid var(--rose-pale);display:flex;align-items:center;justify-content:center;font-size:3.5rem;margin-bottom:14px;}
+    .instr-name{font-family:var(--font-serif);font-size:1.05rem;font-weight:600;color:var(--brown);margin-bottom:3px;}
+    .instr-role{font-size:0.72rem;color:var(--rose);font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+    .instr-copy p{font-size:0.92rem;color:var(--gray);line-height:1.8;margin-bottom:14px;}
+    .instr-creds{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:10px;}
+    .instr-creds li{font-size:0.87rem;color:var(--dark);display:flex;gap:10px;align-items:flex-start;}
+    .instr-creds li::before{content:'✦';color:var(--rose);flex-shrink:0;margin-top:2px;}
+    .gallery-sec{background:var(--cream2);}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:28px;}
+    @media(max-width:560px){.gallery-grid{grid-template-columns:repeat(2,1fr);}}
+    .g-cell{border-radius:6px;overflow:hidden;aspect-ratio:1;background:var(--nude);display:flex;align-items:center;justify-content:center;}
+    .g-ph{width:100%;height:100%;background:linear-gradient(160deg,#ede5dc,#d6c9bc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--taupe);font-size:0.68rem;}
+    .g-ph .g-icon{font-size:2rem;}
+    .course-sec{background:var(--cream);}
+    .modules{margin-top:28px;border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+    .mod-row{display:flex;gap:18px;align-items:flex-start;padding:20px 24px;border-bottom:1px solid var(--border);background:var(--light);transition:background 0.15s;}
+    .mod-row:last-child{border-bottom:none;}
+    .mod-row:hover{background:var(--rose-pale);}
+    .mod-n{font-family:var(--font-serif);font-size:1.35rem;color:var(--rose);font-weight:600;min-width:32px;line-height:1;padding-top:2px;}
+    .mod-body h3{font-size:0.92rem;font-weight:700;color:var(--brown);margin-bottom:3px;}
+    .mod-body p{font-size:0.82rem;color:var(--gray);line-height:1.6;}
+    .bonuses-sec{background:var(--cream2);}
+    .bonuses-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:28px;}
+    .bon-card{background:var(--light);border:1px solid var(--border);border-radius:8px;padding:20px 18px;}
+    .bon-card .bon-icon{font-size:1.5rem;margin-bottom:10px;}
+    .bon-card h3{font-size:0.88rem;font-weight:700;color:var(--brown);margin-bottom:5px;}
+    .bon-card p{font-size:0.8rem;color:var(--gray);line-height:1.6;}
+    .bon-val{margin-top:10px;font-size:0.75rem;color:var(--rose);font-weight:700;}
+    .testi-sec{background:var(--light);}
+    .testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:28px;}
+    .t-card{background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:24px 20px;}
+    .t-stars{color:var(--rose);font-size:0.85rem;letter-spacing:2px;margin-bottom:12px;}
+    .t-hook{font-size:0.92rem;font-weight:700;color:var(--brown);line-height:1.4;margin-bottom:10px;}
+    .t-body{font-size:0.83rem;color:var(--gray);line-height:1.75;margin-bottom:14px;}
+    .t-results{border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:5px;}
+    .t-results span{font-size:0.8rem;font-weight:600;color:var(--dark);}
+    .t-author{display:flex;align-items:center;gap:10px;margin-top:14px;}
+    .t-avatar{width:38px;height:38px;border-radius:50%;background:var(--nude);border:2px solid var(--rose-pale);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+    .t-name{font-size:0.82rem;font-weight:700;color:var(--brown);}
+    .t-loc{font-size:0.73rem;color:var(--taupe);}
+    .q-strip{background:var(--rose);color:white;text-align:center;padding:44px 20px;}
+    .q-strip blockquote{font-family:var(--font-serif);font-size:clamp(1.1rem,3vw,1.65rem);font-weight:600;max-width:580px;margin:0 auto 10px;line-height:1.5;}
+    .q-strip cite{font-size:0.78rem;opacity:0.75;font-style:normal;letter-spacing:1px;}
+    .pricing-sec{background:var(--cream2);}
+    .price-box{background:var(--light);border:1px solid var(--border);border-radius:10px;max-width:520px;margin:32px auto 0;overflow:hidden;}
+    .pb-head{background:var(--brown);color:white;text-align:center;padding:24px 32px;}
+    .pb-head .pb-tag{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;opacity:0.65;margin-bottom:8px;}
+    .pb-head h2{font-family:var(--font-serif);font-size:1.5rem;font-weight:700;}
+    .pb-body{padding:28px 32px;}
+    .pb-price-area{text-align:center;margin-bottom:24px;}
+    .pb-was{font-size:0.88rem;color:var(--taupe);text-decoration:line-through;margin-bottom:4px;}
+    .pb-price{font-family:var(--font-serif);font-size:3rem;font-weight:700;color:var(--brown);line-height:1;}
+    .pb-price span{font-size:1.4rem;}
+    .pb-install{font-size:0.8rem;color:var(--taupe);margin-top:5px;}
+    .pb-spots{text-align:center;font-size:0.78rem;font-weight:700;color:var(--rose);margin-bottom:20px;padding:8px;background:var(--rose-pale);border-radius:4px;}
+    .pb-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:24px;}
+    .pb-list li{font-size:0.87rem;color:var(--dark);display:flex;gap:8px;align-items:flex-start;}
+    .pb-list li::before{content:'✦';color:var(--rose);flex-shrink:0;margin-top:2px;}
+    .pb-cta{display:block;background:var(--rose);color:white;text-align:center;padding:15px;border-radius:4px;font-size:1rem;font-weight:700;text-decoration:none;transition:background 0.2s;}
+    .pb-cta:hover{background:var(--rose-dark);}
+    .pb-guarantee{text-align:center;margin-top:12px;font-size:0.73rem;color:var(--taupe);}
+    .faq-sec{background:var(--light);}
+    .faq-list{margin-top:28px;max-width:660px;}
+    .faq-item{border-bottom:1px solid var(--border);}
+    .faq-item:first-child{border-top:1px solid var(--border);}
+    .faq-q{display:flex;justify-content:space-between;align-items:center;padding:17px 0;cursor:pointer;font-size:0.88rem;font-weight:600;color:var(--dark);gap:12px;user-select:none;}
+    .faq-arr{color:var(--rose);font-size:1rem;transition:transform 0.25s;flex-shrink:0;}
+    .faq-a{display:none;padding-bottom:16px;font-size:0.85rem;color:var(--gray);line-height:1.75;}
+    .faq-item.open .faq-a{display:block;}
+    .faq-item.open .faq-arr{transform:rotate(180deg);}
+    .form-sec{background:var(--cream2);text-align:center;}
+    .form-box{background:var(--light);border:1px solid var(--border);border-radius:10px;max-width:460px;margin:28px auto 0;padding:32px 28px;text-align:right;}
+    .form-box h3{font-family:var(--font-serif);font-size:1.2rem;font-weight:700;color:var(--brown);margin-bottom:20px;text-align:center;}
+    .f-row{margin-bottom:12px;}
+    .f-row label{display:block;font-size:0.75rem;font-weight:700;color:var(--dark);margin-bottom:5px;letter-spacing:0.3px;}
+    .f-row input,.f-row select{width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:4px;background:var(--cream);font-size:0.88rem;font-family:var(--font-body);color:var(--dark);direction:rtl;transition:border-color 0.2s;}
+    .f-row input:focus,.f-row select:focus{outline:none;border-color:var(--rose);}
+    .f-submit{width:100%;background:var(--rose);color:white;border:none;border-radius:4px;padding:14px;font-size:0.95rem;font-weight:700;font-family:var(--font-body);cursor:pointer;margin-top:6px;transition:background 0.2s;letter-spacing:0.2px;}
+    .f-submit:hover{background:var(--rose-dark);}
+    .f-note{font-size:0.72rem;color:var(--taupe);margin-top:10px;text-align:center;line-height:1.55;}
+    .f-wa{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;font-size:0.8rem;color:var(--gray);}
+    .f-wa a{color:#25d366;font-weight:700;text-decoration:none;}
+    footer{background:var(--brown);color:rgba(255,255,255,0.5);text-align:center;padding:32px 20px;font-size:0.78rem;line-height:1.7;}
+    .foot-logo{font-family:var(--font-serif);font-size:1.15rem;color:white;margin-bottom:8px;font-weight:600;}
+    footer a{color:rgba(255,255,255,0.4);text-decoration:none;}
+    footer a:hover{color:white;}
+    .mobile-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:997;background:var(--light);border-top:1px solid var(--border);padding:12px 16px;gap:10px;align-items:center;box-shadow:0 -4px 20px rgba(0,0,0,0.08);}
+    @media(max-width:680px){.mobile-bar{display:flex;}}
+    .mobile-bar .mb-spots{font-size:0.72rem;color:var(--rose);font-weight:700;white-space:nowrap;}
+    .mobile-bar .mb-cta{flex:1;background:var(--rose);color:white;text-align:center;padding:13px;border-radius:4px;font-size:0.9rem;font-weight:700;text-decoration:none;}
+    .wa-float{position:fixed;bottom:24px;left:20px;z-index:996;background:#25d366;color:white;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 18px rgba(37,211,102,0.45);text-decoration:none;transition:transform 0.2s;}
+    @media(max-width:680px){.wa-float{bottom:80px;}}
+    .wa-float:hover{transform:scale(1.08);}
+    .popup-overlay{display:none;position:fixed;inset:0;background:rgba(42,28,20,0.6);z-index:2000;align-items:center;justify-content:center;padding:20px;}
+    .popup-overlay.show{display:flex;}
+    .popup-box{background:var(--light);border-radius:12px;max-width:440px;width:100%;overflow:hidden;position:relative;animation:pop-in 0.3s ease;}
+    @keyframes pop-in{from{opacity:0;transform:scale(0.92) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);}}
+    .popup-close{position:absolute;top:12px;left:14px;background:none;border:none;font-size:1.2rem;color:var(--taupe);cursor:pointer;line-height:1;}
+    .popup-top{background:var(--brown);color:white;text-align:center;padding:28px 24px 20px;}
+    .popup-top .pop-eyebrow{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;opacity:0.6;margin-bottom:10px;}
+    .popup-top h3{font-family:var(--font-serif);font-size:1.4rem;font-weight:700;line-height:1.4;}
+    .popup-top h3 em{font-style:normal;color:#f2c4ae;}
+    .popup-body{padding:24px;}
+    .popup-body p{font-size:0.88rem;color:var(--gray);line-height:1.7;margin-bottom:18px;text-align:center;}
+    .popup-spots{text-align:center;background:var(--rose-pale);border-radius:6px;padding:10px;font-size:0.8rem;font-weight:700;color:var(--rose);margin-bottom:18px;}
+    .pop-input{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:4px;font-size:0.9rem;font-family:var(--font-body);background:var(--cream);direction:rtl;margin-bottom:10px;}
+    .pop-input:focus{outline:none;border-color:var(--rose);}
+    .pop-cta{width:100%;background:var(--rose);color:white;border:none;border-radius:4px;padding:13px;font-size:0.92rem;font-weight:700;font-family:var(--font-body);cursor:pointer;transition:background 0.2s;}
+    .pop-cta:hover{background:var(--rose-dark);}
+    .pop-dismiss{display:block;text-align:center;margin-top:10px;font-size:0.72rem;color:var(--taupe);cursor:pointer;text-decoration:underline;}
+    .toast{position:fixed;bottom:90px;left:16px;z-index:995;background:white;border:1px solid var(--border);border-radius:8px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 20px rgba(0,0,0,0.1);max-width:240px;font-size:0.78rem;transform:translateX(-280px);transition:transform 0.4s ease;}
+    .toast.show{transform:translateX(0);}
+    .toast-avatar{width:32px;height:32px;border-radius:50%;background:var(--rose-pale);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+    .toast-text strong{display:block;color:var(--brown);font-weight:700;font-size:0.78rem;}
+    .toast-text span{color:var(--taupe);font-size:0.72rem;}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity 0.5s ease,transform 0.5s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    @media(max-width:480px){.s-item{padding:8px 16px;}.s-num{font-size:1.6rem;}.form-box{padding:22px 16px;}}
+  </style>
+</head>
+<body>
+  <div class="timer-ribbon">
+    <span class="ribbon-text">המחיר עולה בעוד:</span>
+    <div class="ribbon-timer">
+      <span class="ribbon-t" id="r-days">02</span><span class="ribbon-sep">:</span>
+      <span class="ribbon-t" id="r-hours">14</span><span class="ribbon-sep">:</span>
+      <span class="ribbon-t" id="r-mins">37</span><span class="ribbon-sep">:</span>
+      <span class="ribbon-t" id="r-secs">44</span>
+    </div>
+    <span class="ribbon-spots">נותרו 3 מקומות</span>
+    <a href="#register" class="ribbon-cta">הרשמה</a>
+  </div>
+  <header class="site-header">
+    <div class="site-logo">טליה <em>קוסמטיקס</em></div>
+    <a href="#register" class="header-cta">הרשמי לקורס ←</a>
+  </header>
+  <section class="hero">
+    <div class="hero-eyebrow">קורס מיקרובליידינג מקצועי</div>
+    <h1>₪900 לטיפול אחד.<br/>שעתיים עבודה.<br/><em>למה עוד לא לימדת את עצמך?</em></h1>
+    <p class="hero-sub">340 בנות כבר עשו את זה — וממלאות יומן עם לקוחות מיקרובליידינג תוך שבועיים מהקורס. הגיע התור שלך.</p>
+    <div class="hero-proof">
+      <div class="hp-item"><strong>340+</strong> בוגרות</div>
+      <div class="hp-dot"></div>
+      <div class="hp-item"><strong>97%</strong> עובדות תוך חודש</div>
+      <div class="hp-dot"></div>
+      <div class="hp-item"><strong>★ 4.9</strong> דירוג ממוצע</div>
+      <div class="hp-dot"></div>
+      <div class="hp-item"><strong>3</strong> מקומות נותרו</div>
+    </div>
+    <div class="countdown-wrap">
+      <div class="cd-block"><span class="cd-num" id="t-days">02</span><span class="cd-lbl">ימים</span></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-block"><span class="cd-num" id="t-hours">14</span><span class="cd-lbl">שעות</span></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-block"><span class="cd-num" id="t-mins">37</span><span class="cd-lbl">דקות</span></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-block"><span class="cd-num" id="t-secs">44</span><span class="cd-lbl">שניות</span></div>
+    </div>
+    <div class="hero-cta-group">
+      <a href="#register" class="btn-rose">שרייני לי מקום לפני שנגמר ←</a>
+      <a href="#course" class="btn-ghost">מה כולל הקורס? ↓</a>
+    </div>
+  </section>
+  <section class="ba-strip reveal">
+    <div class="ba-strip-inner">
+      <div class="ba-strip-label">עבודות בוגרות הקורס</div>
+      <div class="ba-row">
+        <div class="ba-card"><div class="ba-ph"><div class="ph-icon">😐</div><div>לפני</div></div><div class="ba-tag">לפני</div></div>
+        <div class="ba-card"><div class="ba-ph"><div class="ph-icon">✨</div><div>אחרי</div></div><div class="ba-tag after">אחרי · ₪900</div></div>
+        <div class="ba-card"><div class="ba-ph"><div class="ph-icon">😐</div><div>לפני</div></div><div class="ba-tag">לפני</div></div>
+        <div class="ba-card"><div class="ba-ph"><div class="ph-icon">🌸</div><div>אחרי</div></div><div class="ba-tag after">אחרי · ₪850</div></div>
+      </div>
+    </div>
+  </section>
+  <div class="stats-bar">
+    <div class="stats-bar-inner">
+      <div class="s-item"><span class="s-num">340+</span><span class="s-lbl">בוגרות מוצלחות</span></div>
+      <div class="s-item"><span class="s-num">₪900</span><span class="s-lbl">ממוצע לטיפול</span></div>
+      <div class="s-item"><span class="s-num">97%</span><span class="s-lbl">עובדות תוך חודש</span></div>
+      <div class="s-item"><span class="s-num">4.9★</span><span class="s-lbl">דירוג ממוצע</span></div>
+    </div>
+  </div>
+  <section class="section instructor-sec reveal" id="about">
+    <div class="s-inner">
+      <p class="s-tag">המרצה שלך</p>
+      <div class="instructor-grid">
+        <div class="instructor-photo-col">
+          <div class="instr-photo">🌸</div>
+          <div class="instr-name">טליה מור</div>
+          <div class="instr-role">מומחית מיקרובליידינג</div>
+        </div>
+        <div class="instr-copy">
+          <h2 class="s-heading">היי, אני טליה.</h2>
+          <p>לפני שנים ישבתי עם לקוחה ותיקה אחרי שעה וחצי של טיפול. היא הסתכלה במראה ואמרה: ״הכל יפה — אבל הגבות הורסות לי הכל. את יודעת מי עושה מיקרובליידינג?״</p>
+          <p>שלחתי אותה. ₪950 שהלכו למתחרה. <strong>זה הרגע שבו החלטתי ללמוד — וגיליתי שזה שינה לי את כל העסק.</strong></p>
+          <p>מאז לימדתי מעל 340 בנות — מאפרות, נייליסטיות, מתחילות לגמרי. בניתי שיטה שמבטיחה שכל בוגרת יוצאת מוכנה לטפל ביום שאחרי.</p>
+          <ul class="instr-creds">
+            <li>מעל 6 שנים ניסיון בטיפולי עור ומיקרובליידינג</li>
+            <li>340+ בוגרות בכל הארץ — ממרכז ועד פריפריה</li>
+            <li>97% מהבוגרות עושות טיפול ראשון תוך 4 שבועות</li>
+            <li>ליווי אישי לכל בוגרת גם חודשים אחרי הקורס</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section gallery-sec reveal">
+    <div class="s-inner">
+      <p class="s-tag">מהקורסים שלנו</p>
+      <h2 class="s-heading">מה קורה ביום הקורס?</h2>
+      <p class="s-body">יום פרונטלי מלא — תיאוריה, תרגול ועבודה על מודל חי. קבוצות קטנות של 8 בנות בלבד. פידבק אישי על כל תנועה.</p>
+      <div class="gallery-grid">
+        <div class="g-cell"><div class="g-ph"><div class="g-icon">📸</div><div>תרגול בשיעור</div></div></div>
+        <div class="g-cell"><div class="g-ph"><div class="g-icon">✏️</div><div>עיצוב גבה</div></div></div>
+        <div class="g-cell"><div class="g-ph"><div class="g-icon">🎓</div><div>קבלת תעודה</div></div></div>
+        <div class="g-cell"><div class="g-ph"><div class="g-icon">🪡</div><div>עבודה על מחט</div></div></div>
+        <div class="g-cell"><div class="g-ph"><div class="g-icon">👩‍🎓</div><div>תרגול על מודל</div></div></div>
+        <div class="g-cell"><div class="g-ph"><div class="g-icon">🌸</div><div>קבוצת בוגרות</div></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section course-sec reveal" id="course">
+    <div class="s-inner">
+      <p class="s-tag">תוכן הקורס</p>
+      <h2 class="s-heading">מה לומדים?</h2>
+      <p class="s-body">מהתיאוריה הבסיסית ועד עבודה על מודל חי — יום אחד שמכין אותך לעבוד כמקצוענית.</p>
+      <div class="modules">
+        <div class="mod-row"><div class="mod-n">01</div><div class="mod-body"><h3>אנטומיה של הגבה המושלמת</h3><p>עקרונות עיצוב, מדידת "הזהב" ובניית הצורה הנכונה לכל טיפוס פנים.</p></div></div>
+        <div class="mod-row"><div class="mod-n">02</div><div class="mod-body"><h3>טכניקת המחט המלאה</h3><p>זוויות, עומק, לחץ ותנועה — מתרגול ראשון על עור מלאכותי ועד עור אמיתי.</p></div></div>
+        <div class="mod-row"><div class="mod-n">03</div><div class="mod-body"><h3>צבעים, גוונים והתאמת עור</h3><p>בחירת הגוון הנכון לצבע שיער וטון עור, ומה קורה לצבע אחרי ריפוי.</p></div></div>
+        <div class="mod-row"><div class="mod-n">04</div><div class="mod-body"><h3>סטריליות, בטיחות וחוק</h3><p>פרוטוקולים רפואיים, מניעת זיהומים ודרישות החוק בישראל.</p></div></div>
+        <div class="mod-row"><div class="mod-n">05</div><div class="mod-body"><h3>תרגול על מודל חי</h3><p>הרגע שמבדיל את הקורס — תרגול אמיתי עם פידבק אישי שלי בזמן אמת.</p></div></div>
+        <div class="mod-row"><div class="mod-n">06</div><div class="mod-body"><h3>שיווק, תמחור ולקוחות ראשונות</h3><p>איך לצלם לפני/אחרי, כמה לגבות ואיך למלא יומן תוך שבועיים.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section bonuses-sec reveal">
+    <div class="s-inner">
+      <p class="s-tag">כלול בקורס</p>
+      <h2 class="s-heading">מעבר לידע — מקבלים גם:</h2>
+      <div class="bonuses-grid">
+        <div class="bon-card"><div class="bon-icon">🛒</div><h3>ערכת מיקרובליידינג מקצועית</h3><p>מחטים, צבעים, שבלונות — מוכנים לטיפול הראשון.</p><div class="bon-val">שווי ₪480 — כלול</div></div>
+        <div class="bon-card"><div class="bon-icon">🏅</div><h3>תעודת הסמכה מוכרת</h3><p>תעודה פיזית ודיגיטלית לתלות בסלון ולשים בפרופיל.</p><div class="bon-val">כלול</div></div>
+        <div class="bon-card"><div class="bon-icon">📋</div><h3>טפסי לקוח + הסכמה</h3><p>שאלון רפואי, הסכמה והוראות טיפול — מוכנים לשימוש.</p><div class="bon-val">שווי ₪320 — כלול</div></div>
+        <div class="bon-card"><div class="bon-icon">💬</div><h3>קבוצת WhatsApp — שנה</h3><p>שאלה בשטח? ספק בצבע? אני שם גם 6 חודשים אחרי.</p><div class="bon-val">ליווי שנה — כלול</div></div>
+        <div class="bon-card"><div class="bon-icon">🎥</div><h3>הקלטות לצפייה חוזרת</h3><p>כל הקורס מוקלט ומועלה לאיזור אישי לצפייה בכל עת.</p><div class="bon-val">גישה קבועה — כלולה</div></div>
+        <div class="bon-card"><div class="bon-icon">📱</div><h3>מדריך שיווק לאינסטגרם</h3><p>מה לצלם, מה לפרסם ואיך למלא יומן תוך שבועיים.</p><div class="bon-val">כלול</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section testi-sec reveal" id="testimonials">
+    <div class="s-inner">
+      <p class="s-tag">מה אומרות הבוגרות</p>
+      <h2 class="s-heading">הן שינו את ההכנסה שלהן.</h2>
+      <div class="testi-grid">
+        <div class="t-card"><div class="t-stars">★★★★★</div><div class="t-hook">"תוך 3 שבועות הייתי תפוסה חודש קדימה"</div><p class="t-body">הייתי מאפרת 5 שנים ותמיד פחדתי לנגוע בגבות. אחרי הקורס הוספתי את השירות לתפריט — הטלפון לא מפסיק לצלצל.</p><div class="t-results"><span>✦ 14 לקוחות בחודש הראשון</span><span>✦ ₪11,200 הכנסה נוספת</span></div><div class="t-author"><div class="t-avatar">👩</div><div><div class="t-name">מיה כ.</div><div class="t-loc">מאפרת, חיפה</div></div></div></div>
+        <div class="t-card"><div class="t-stars">★★★★★</div><div class="t-hook">"נכנסתי מאפס — היום גובה ₪950 לטיפול"</div><p class="t-body">לא הייתה לי שום רקע. טליה לימדה אותי מהאלף-בית. לא יצאתי מהקורס עד שהרגשתי 100% מוכנה. מלאה לחודשיים.</p><div class="t-results"><span>✦ עצמאית מלאה תוך 6 שבועות</span><span>✦ ₪18,000+ בחודש</span></div><div class="t-author"><div class="t-avatar">👩‍🦱</div><div><div class="t-name">שירה ל.</div><div class="t-loc">בוגרת, תל אביב</div></div></div></div>
+        <div class="t-card"><div class="t-stars">★★★★★</div><div class="t-hook">"הכפלתי הכנסה בלי להוסיף שעות"</div><p class="t-body">הייתי נייליסטית 9 שעות ביום. עכשיו 6 שעות ופי 2. מיקרובליידינג לוקח שעתיים ומכניס ₪1,000. המתמטיקה פשוטה.</p><div class="t-results"><span>✦ הכנסה x2 בפחות שעות</span><span>✦ 3 טיפולים ביום = ₪3,000</span></div><div class="t-author"><div class="t-avatar">💅</div><div><div class="t-name">נועה ר.</div><div class="t-loc">נייליסטית, ראשל"צ</div></div></div></div>
+      </div>
+      <div style="text-align:center;margin-top:32px;"><a href="#register" class="btn-rose">אני רוצה תוצאות כמו אלה ←</a></div>
+    </div>
+  </section>
+  <div class="q-strip"><blockquote>״כל יום שאת ממתינה —<br/>מישהי אחרת ממלאת את יומן הפגישות שלה.״</blockquote><cite>— טליה מור</cite></div>
+  <section class="section pricing-sec reveal" id="pricing">
+    <div class="s-inner">
+      <p class="s-tag" style="text-align:center">ההשקעה שלך</p>
+      <h2 class="s-heading" style="text-align:center">הכל כלול. מחיר אחד.</h2>
+      <div class="price-box">
+        <div class="pb-head"><div class="pb-tag">קורס מיקרובליידינג מקצועי</div><h2>טליה קוסמטיקס</h2></div>
+        <div class="pb-body">
+          <div class="pb-price-area"><div class="pb-was">שווי מלא ₪4,200</div><div class="pb-price"><span>₪</span>1,497</div><div class="pb-install">או 3 × ₪499 ללא ריבית</div></div>
+          <div class="pb-spots">⚠️ נותרו 3 מקומות בלבד במחזור הקרוב</div>
+          <ul class="pb-list">
+            <li>קורס פרונטלי יום מלא</li><li>תרגול על מודל חי + פידבק אישי</li>
+            <li>ערכת מיקרובליידינג מקצועית (שווי ₪480)</li><li>תעודת הסמכה מוכרת</li>
+            <li>הקלטות לצפייה חוזרת — גישה קבועה</li><li>ליווי WhatsApp — 12 חודשים</li>
+            <li>מדריך שיווק + טפסי לקוח</li>
+          </ul>
+          <a href="#register" class="pb-cta">שרייני לי מקום לפני שנגמר ←</a>
+          <div class="pb-guarantee">✦ ערבות "מוכנה לעבוד" — לא עוזבת עד שמרגישה בטוחה</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section faq-sec reveal">
+    <div class="s-inner">
+      <p class="s-tag">שאלות ותשובות</p>
+      <h2 class="s-heading">כל מה שרצית לשאול</h2>
+      <div class="faq-list">
+        <div class="faq-item"><div class="faq-q">האם צריך ניסיון קודם?<span class="faq-arr">▾</span></div><div class="faq-a">לא. יש בוגרות שהגיעו ללא שום רקע ועבדו כמיקרובליידיסטיות תוך חודש. הקורס מותאם לכל הרמות.</div></div>
+        <div class="faq-item"><div class="faq-q">כמה זמן נמשך הקורס?<span class="faq-arr">▾</span></div><div class="faq-a">יום פרונטלי מלא — כ-8 שעות — כולל תרגול על מודל חי. בנוסף, גישה להקלטות ולקבוצת WhatsApp לשנה שלמה.</div></div>
+        <div class="faq-item"><div class="faq-q">מה כלול בערכה?<span class="faq-arr">▾</span></div><div class="faq-a">מחטים, צבעים, שבלונות, קרם הרדמה ואביזרי עבודה. הכל מה שצריך לטיפול הראשון. שווי: ₪480.</div></div>
+        <div class="faq-item"><div class="faq-q">מה ההבדל מקורסים אחרים?<span class="faq-arr">▾</span></div><div class="faq-a">שלושה דברים: (1) תרגול על מודל חי — לא רק תיאוריה. (2) ערכה מקצועית כלולה. (3) ליווי שנה אחרי הקורס.</div></div>
+        <div class="faq-item"><div class="faq-q">כמה אפשר להרוויח?<span class="faq-arr">▾</span></div><div class="faq-a">טיפול ממוצע: ₪800–₪1,200. 3 טיפולים ביום = ₪2,400–₪3,600. בוגרות דיווחו על ₪8,000–₪22,000 נוספים בחודש הראשון.</div></div>
+        <div class="faq-item"><div class="faq-q">כמה מקומות יש?<span class="faq-arr">▾</span></div><div class="faq-a">8 בנות בלבד בכל מחזור — לפידבק אישי ותרגול מספיק. נותרו 3 מקומות. מומלץ לשריין עכשיו.</div></div>
+        <div class="faq-item"><div class="faq-q">אפשר לפרוס לתשלומים?<span class="faq-arr">▾</span></div><div class="faq-a">כן — 3 תשלומים של ₪499 בלבד, ללא ריבית ועמלות.</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section form-sec reveal" id="register">
+    <div class="s-inner">
+      <p class="s-tag" style="text-align:center">הצעד הבא</p>
+      <h2 class="s-heading" style="text-align:center">הגיע הזמן שהגבות<br/>יעשו את הכסף בשבילך.</h2>
+      <p class="s-body" style="text-align:center;margin:0 auto;">מלאי את הטופס ואחזור אלייך תוך 24 שעות עם תאריכי המחזור הקרוב.</p>
+      <div class="form-box">
+        <h3>שריון מקום בקורס</h3>
+        <div class="f-row"><label>שם מלא *</label><input type="text" id="f-name" placeholder="השם שלי..."/></div>
+        <div class="f-row"><label>טלפון נייד *</label><input type="tel" id="f-phone" placeholder="05X-XXXXXXX"/></div>
+        <div class="f-row"><label>אימייל</label><input type="email" placeholder="האימייל שלי..."/></div>
+        <div class="f-row"><label>רקע בביוטי</label><select><option value="">בחרי...</option><option>מאפרת מקצועית</option><option>נייליסטית</option><option>מטפלת עור / פנים</option><option>ללא ניסיון קודם</option><option>אחר</option></select></div>
+        <button class="f-submit" onclick="handleSubmit()">שרייני לי מקום לפני שנגמר ←</button>
+        <p class="f-note">✦ נותרו 3 מקומות בלבד ✦ אין ספאם ✦ הפרטים שלך אצלי בלבד</p>
+        <div class="f-wa"><span>או ישירות בוואטסאפ:</span><a href="https://wa.me/972500000000" target="_blank">📲 לחצי כאן</a></div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="foot-logo">טליה קוסמטיקס</div>
+    <p>קורס מיקרובליידינג מקצועי | 340+ בוגרות מוצלחות</p>
+    <p style="margin-top:8px"><a href="#">מדיניות פרטיות</a> &nbsp;|&nbsp; <a href="#">תנאי שימוש</a> &nbsp;|&nbsp; <a href="#">צרי קשר</a></p>
+    <p style="margin-top:14px;opacity:0.4;font-size:0.7rem;">© 2025 טליה קוסמטיקס. כל הזכויות שמורות.</p>
+  </footer>
+  <div class="mobile-bar"><span class="mb-spots">⚠️ נותרו 3 מקומות</span><a href="#register" class="mb-cta">שרייני לי מקום ←</a></div>
+  <a class="wa-float" href="https://wa.me/972500000000" target="_blank">💬</a>
+  <div class="popup-overlay" id="popup">
+    <div class="popup-box">
+      <button class="popup-close" onclick="closePopup()">✕</button>
+      <div class="popup-top"><div class="pop-eyebrow">רגע לפני שאת עוזבת</div><h3>עוד <em>3 מקומות</em> נותרו<br/>במחזור הקרוב.</h3></div>
+      <div class="popup-body">
+        <p>השאירי טלפון ואחזור אלייך תוך 24 שעות עם כל הפרטים — ללא התחייבות.</p>
+        <div class="popup-spots">⏱ המחיר עולה בסוף הספירה</div>
+        <input class="pop-input" type="text" id="pop-name" placeholder="השם שלי..."/>
+        <input class="pop-input" type="tel" id="pop-phone" placeholder="הטלפון שלי..."/>
+        <button class="pop-cta" onclick="handlePopupSubmit()">שרייני לי מקום ←</button>
+        <span class="pop-dismiss" onclick="closePopup()">לא, אני מעדיפה לוותר על המקום</span>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast">
+    <div class="toast-avatar">👩</div>
+    <div class="toast-text"><strong id="toast-name">שירה מתל אביב</strong><span id="toast-msg">נרשמה לפני 8 דקות</span></div>
+  </div>
+  <script>
+    const endMs=Date.now()+(2*86400+14*3600+37*60+44)*1000;
+    function pad(n){return String(n).padStart(2,'0');}
+    function tickAll(){const diff=Math.max(0,endMs-Date.now());const d=Math.floor(diff/86400000);const h=Math.floor((diff%86400000)/3600000);const m=Math.floor((diff%3600000)/60000);const s=Math.floor((diff%60000)/1000);['t-days','r-days'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=pad(d);});['t-hours','r-hours'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=pad(h);});['t-mins','r-mins'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=pad(m);});['t-secs','r-secs'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=pad(s);});}
+    tickAll();setInterval(tickAll,1000);
+    document.querySelectorAll('.faq-q').forEach(q=>{q.addEventListener('click',()=>{const item=q.parentElement;const open=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));if(!open)item.classList.add('open');});});
+    const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.08});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const target=document.querySelector(a.getAttribute('href'));if(target){e.preventDefault();window.scrollTo({top:target.getBoundingClientRect().top+scrollY-80,behavior:'smooth'});}});});
+    function handleSubmit(){const name=document.getElementById('f-name').value.trim();const phone=document.getElementById('f-phone').value.trim();if(!name||!phone){alert('נא למלא שם וטלפון');return;}alert('🌸 תודה '+name+'!\nנחזור אלייך תוך 24 שעות עם כל הפרטים.');}
+    let popupShown=sessionStorage.getItem('popupShown');
+    document.addEventListener('mouseleave',e=>{if(e.clientY<5&&!popupShown){document.getElementById('popup').classList.add('show');popupShown=true;sessionStorage.setItem('popupShown','1');}});
+    setTimeout(()=>{if(!popupShown&&window.scrollY<document.body.scrollHeight*0.8){document.getElementById('popup').classList.add('show');popupShown=true;sessionStorage.setItem('popupShown','1');}},45000);
+    function closePopup(){document.getElementById('popup').classList.remove('show');}
+    document.getElementById('popup').addEventListener('click',e=>{if(e.target===e.currentTarget)closePopup();});
+    function handlePopupSubmit(){const name=document.getElementById('pop-name').value.trim();const phone=document.getElementById('pop-phone').value.trim();if(!name||!phone){alert('נא למלא שם וטלפון');return;}closePopup();alert('🌸 תודה '+name+'! נחזור אלייך בקרוב.');}
+    const toastData=[{name:'מיה מחיפה',msg:'נרשמה לפני 4 דקות'},{name:'שירה מת"א',msg:'שאלה על המחזור הקרוב לפני 11 דקות'},{name:'נועה מר"ג',msg:'סיימה לשלם לפני 2 דקות'},{name:'אורית מב"ש',msg:'נרשמה לפני 18 דקות'},{name:'דנה מנתניה',msg:'שרייה מקום לפני 6 דקות'}];
+    let toastIdx=0;
+    function showToast(){const t=document.getElementById('toast');const d=toastData[toastIdx%toastData.length];document.getElementById('toast-name').textContent=d.name;document.getElementById('toast-msg').textContent=d.msg;t.classList.add('show');setTimeout(()=>{t.classList.remove('show');},4000);toastIdx++;}
+    setTimeout(()=>{showToast();setInterval(showToast,18000);},8000);
+  </script>
+</body>
+</html>
